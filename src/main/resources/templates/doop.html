@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<form th:action="@{/doop/save}" th:object="${create}" method="post">
+<input type="hidden" th:field="*{id}">
+<input type="text" th:field="*{name}">
+<button type="submit">submit</button>
+</form>
+<table>
+<thead>
+<tr>
+<th>Id</th><th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="f : ${select}">
+<td th:text="${f.id}"></td>
+<td th:text="${f.name}"></td>
+<td>
+<a th:href="@{|/doop/edit/${f.id}|}">Edit</a>
+<a th:href="@{|/doop/delete/${f.id}|}">Delete</a>
+</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
